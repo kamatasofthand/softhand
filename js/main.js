@@ -142,9 +142,65 @@
     });
   }
 
-  /* tel / booking click tracking for GTM */
+  /* click tracking for GTM -> GA4
+     dataLayer event "site_track", track_name = GA4 event name:
+       预约点击 / 电话点击 / 打开预约窗口 / 地图点击 / 页面点击
+     params: shop (店铺), shop_type (直营/合作), click_text, click_section, link_url */
+  var SHOPS = {
+    shinyokohama: { name: '新横浜店', type: '直营', keys: ['H000282568', '0456249825', '新横浜2-14-24'] },
+    centerminami: { name: 'センター南店', type: '直营', keys: ['H000821326', '0454824345', '茅ケ崎中央45-14'] },
+    kawasaki: { name: '川崎西口店', type: '合作', keys: ['H000443617', '0445414606', '川崎601'] },
+    kawasaki9f: { name: 'Beauty川崎西口店', type: '合作', keys: ['H000380245', '0443875942', '川崎901'] },
+    kamata: { name: '蒲田西口店', type: '合作', keys: ['H000311291', '0364245862', '西蒲田7-62-2'] }
+  };
+  var SECTIONS = {
+    concept: '理念', features: '特色', menu: '菜单', shops: '店铺一览', gallery: '图库', flow: '流程',
+    faq: '常见问题', news: '新闻', 'book-dialog': '预约窗口', drawer: '手机菜单'
+  };
+  function shopOf(el, href) {
+    var id = el.dataset.shop;
+    if (!id) {
+      var s = decodeURIComponent(href || '');
+      Object.keys(SHOPS).some(function (k) {
+        return SHOPS[k].keys.some(function (key) { return s.indexOf(key) !== -1 && (id = k); });
+      });
+    }
+    if (!id) { var m = location.pathname.match(/\/(shinyokohama|centerminami|kawasaki9f|kawasaki|kamata)\.html/); if (m) id = m[1]; }
+    return SHOPS[id] || null;
+  }
+  function sectionOf(el) {
+    if (el.closest('.bottom-bar')) return '底部固定栏';
+    if (el.closest('.site-header')) return '页头';
+    if (el.closest('.site-footer')) return '页脚';
+    if (el.closest('.hero, .page-hero')) return '顶部大图';
+    if (el.closest('.cta-band')) return '预约横幅';
+    var s = el.closest('[id]');
+    while (s && !SECTIONS[s.id] && s.tagName !== 'SECTION') s = s.parentElement && s.parentElement.closest('[id]');
+    return s ? (SECTIONS[s.id] || s.id) : (el.closest('main') ? '正文' : '其他');
+  }
   document.addEventListener('click', function (e) {
-    var a = e.target.closest('a[href^="tel:"], a[data-shop]');
-    if (a && window.dataLayer) window.dataLayer.push({ event: a.href.indexOf('tel:') === 0 ? 'tel_click' : 'booking_click', shop: a.dataset.shop || a.href });
+    if (!window.dataLayer) return;
+    var el = e.target.closest('a, button, summary');
+    if (!el || el.closest('[data-close]')) return;
+    var href = el.getAttribute('href') || '';
+    var name;
+    if (href.indexOf('tel:') === 0) name = '电话点击';
+    else if (el.dataset.shop || /hpr\.jp|hotpepper\.jp/.test(href)) name = '预约点击';
+    else if (el.hasAttribute('data-book')) name = '打开预约窗口';
+    else if (/google\.[^/]+\/maps|maps\.google|goo\.gl\/maps/.test(href)) name = '地图点击';
+    else name = '页面点击';
+    var shop;
+    if (name === '打开预约窗口') shop = null;
+    else if (name === '页面点击') { var p = href.match(/(shinyokohama|centerminami|kawasaki9f|kawasaki|kamata)\.html/); shop = p ? SHOPS[p[1]] : null; }
+    else shop = shopOf(el, href);
+    window.dataLayer.push({
+      event: 'site_track',
+      track_name: name,
+      shop: shop ? shop.name : '(无)',
+      shop_type: shop ? shop.type : '(无)',
+      click_text: (el.getAttribute('aria-label') || el.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60),
+      click_section: sectionOf(el),
+      link_url: el.href || href
+    });
   });
 })();
