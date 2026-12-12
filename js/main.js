@@ -87,6 +87,21 @@
     upd();
   }
 
+  /* access guide tabs */
+  document.querySelectorAll('.access-tabs').forEach(function (list) {
+    var ts = list.querySelectorAll('[role="tab"]');
+    ts.forEach(function (t) {
+      t.addEventListener('click', function () {
+        ts.forEach(function (o) {
+          var on = o === t;
+          o.setAttribute('aria-selected', on);
+          o.tabIndex = on ? 0 : -1;
+          document.getElementById(o.getAttribute('aria-controls')).hidden = !on;
+        });
+      });
+    });
+  });
+
   /* booking dialog */
   var dlg = document.getElementById('book-dialog');
   if (dlg) {
@@ -155,7 +170,7 @@
   };
   var SECTIONS = {
     concept: '理念', features: '特色', menu: '菜单', shops: '店铺一览', gallery: '图库', flow: '流程',
-    faq: '常见问题', news: '新闻', 'book-dialog': '预约窗口', drawer: '手机菜单'
+    faq: '常见问题', access: '路线指引', news: '新闻', 'book-dialog': '预约窗口', drawer: '手机菜单'
   };
   function shopOf(el, href) {
     var id = el.dataset.shop;

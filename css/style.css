@@ -295,6 +295,51 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .pickup__price { font-family: var(--f-num); font-style: normal; font-variant-numeric: lining-nums tabular-nums; letter-spacing: .02em; font-size: clamp(36px, 5vw, 50px); line-height: 1; color: #ffd2a8; font-weight: 700; }
 .pickup__price small { font-family: var(--f-body); font-size: 15px; color: #fff; margin-left: 6px; }
 
+/* ---------- access guide ---------- */
+.access-tabs { display: flex; justify-content: center; gap: 10px; margin-bottom: 28px; }
+.access-tabs button { font: inherit; font-weight: 700; font-size: 15px; letter-spacing: .08em; padding: 10px 26px; border-radius: 99px; border: 0; background: var(--white); color: var(--brown); box-shadow: inset 0 0 0 1.5px var(--line); cursor: pointer; transition: background .3s, color .3s; }
+.access-tabs button[aria-selected="true"] { background: var(--brown); color: #fff; box-shadow: none; }
+.access-panel { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 36px; align-items: start; }
+.access-panel[hidden] { display: none; }
+.access-map { position: relative; margin: 0; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-sm); background: var(--white); }
+.access-map img { display: block; width: 100%; height: auto; }
+.access-map svg { position: absolute; inset: 0; width: 100%; height: 100%; font-family: var(--f-body); }
+.access-map__credit { position: absolute; right: 8px; bottom: 6px; font-size: 10px; line-height: 1.4; padding: 2px 6px; border-radius: 6px; background: rgba(255,253,249,.85); color: var(--brown-2); letter-spacing: 0; }
+.access-map__credit a { color: inherit; text-decoration: underline; }
+.am-route-bg { fill: none; stroke: #fff; stroke-width: 15; stroke-linecap: round; stroke-linejoin: round; opacity: .9; }
+.am-route { fill: none; stroke: var(--copper); stroke-width: 8; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 18 10; animation: amFlow 1.2s linear infinite; }
+@keyframes amFlow { to { stroke-dashoffset: -28; } }
+.am-under { fill: none; stroke: #2f6fb3; stroke-width: 6; stroke-dasharray: 4 10; stroke-linecap: round; opacity: .8; }
+.am-exit rect { fill: #2f6fb3; stroke: #fff; stroke-width: 4; }
+.am-exit text { fill: #fff; font-size: 26px; font-weight: 700; text-anchor: middle; font-family: var(--f-num); }
+.am-step circle { fill: var(--brown); stroke: #fff; stroke-width: 3; }
+.am-step text { fill: #fff; font-size: 21px; font-weight: 700; text-anchor: middle; font-family: var(--f-num); }
+.am-pin { fill: var(--copper-dk); stroke: #fff; stroke-width: 3; }
+.am-label rect { fill: rgba(255,253,249,.96); stroke: var(--line); stroke-width: 2; }
+.am-label text { fill: var(--brown); font-size: 22px; font-weight: 700; }
+.am-label .am-sub { font-size: 19px; font-weight: 500; fill: var(--brown-2); }
+.am-label--shop rect { fill: var(--copper-dk); stroke: #fff; }
+.am-label--shop text, .am-label--shop .am-sub { fill: #fff; }
+.am-label--muted rect { fill: rgba(232,240,250,.95); stroke: #b9cfe7; }
+.access-side { display: flex; flex-direction: column; gap: 16px; }
+.access-head { margin: 0; font-size: 17px; }
+.access-head b { color: var(--copper-dk); }
+.access-jr { margin: 0; padding: 14px 18px; border-radius: var(--radius-sm); background: #e8f0fa; font-size: 14px; line-height: 1.8; color: var(--brown-2); }
+.access-jr b { display: block; color: #2f6fb3; font-size: 14px; margin-bottom: 2px; }
+.access-steps { list-style: none; margin: 0; padding: 0; counter-reset: am; display: grid; gap: 14px; }
+.access-steps li { counter-increment: am; position: relative; padding: 0 0 0 46px; line-height: 1.8; }
+.access-steps li::before { content: counter(am); position: absolute; left: 0; top: 0; width: 32px; height: 32px; border-radius: 50%; background: var(--brown); color: #fff; font-family: var(--f-num); font-weight: 700; font-size: 15px; display: grid; place-items: center; }
+.access-steps b { color: var(--copper-dk); }
+.access-gmap { align-self: flex-start; margin-top: 4px; }
+.access--page { margin-bottom: 8px; }
+.access--page .access-panel { grid-template-columns: 1fr; gap: 22px; }
+@media (max-width: 860px) {
+  .access-panel { grid-template-columns: 1fr; gap: 22px; }
+  .access-map { border-radius: var(--radius-sm); }
+  .access-map__credit { font-size: 9px; right: 4px; bottom: 3px; padding: 1px 5px; }
+}
+@media (prefers-reduced-motion: reduce) { .am-route { animation: none; } }
+
 /* ---------- shops ---------- */
 .shops { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
 .shop-card { background: var(--white); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; transition: transform .45s var(--ease), box-shadow .45s; }
