@@ -169,7 +169,7 @@
   };
   var SECTIONS = {
     concept: '理念', features: '特色', menu: '菜单', shops: '店铺一览', gallery: '图库', flow: '流程',
-    faq: '常见问题', access: '路线指引', news: '新闻', 'book-dialog': '预约窗口', drawer: '手机菜单'
+    faq: '常见问题', 'shop-faq': '常见问题', price: '料金', worry: '症状推荐', info: '店铺信息', access: '路线指引', news: '新闻', 'book-dialog': '预约窗口', drawer: '手机菜单'
   };
   function shopOf(el, href) {
     var id = el.dataset.shop;
