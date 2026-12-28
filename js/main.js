@@ -165,8 +165,7 @@
     shinyokohama: { name: '新横浜店', type: '直营', keys: ['H000282568', '0456249825', '新横浜2-14-24'] },
     centerminami: { name: 'センター南店', type: '直营', keys: ['H000821326', '0454824345', '茅ケ崎中央45-14'] },
     kawasaki: { name: '川崎西口店', type: '合作', keys: ['H000443617', '0445414606', '川崎601'] },
-    kawasaki9f: { name: 'Beauty川崎西口店', type: '合作', keys: ['H000380245', '0443875942', '川崎901'] },
-    kamata: { name: '蒲田西口店', type: '合作', keys: ['H000311291', '0364245862', '西蒲田7-62-2'] }
+    kawasaki9f: { name: 'Beauty川崎西口店', type: '合作', keys: ['H000380245', '0443875942', '川崎901'] }
   };
   var SECTIONS = {
     concept: '理念', features: '特色', menu: '菜单', shops: '店铺一览', gallery: '图库', flow: '流程',
@@ -180,7 +179,7 @@
         return SHOPS[k].keys.some(function (key) { return s.indexOf(key) !== -1 && (id = k); });
       });
     }
-    if (!id) { var m = location.pathname.match(/\/(shinyokohama|centerminami|kawasaki9f|kawasaki|kamata)\.html/); if (m) id = m[1]; }
+    if (!id) { var m = location.pathname.match(/\/(shinyokohama|centerminami|kawasaki9f|kawasaki)\.html/); if (m) id = m[1]; }
     return SHOPS[id] || null;
   }
   function sectionOf(el) {
@@ -206,7 +205,7 @@
     else name = '页面点击';
     var shop;
     if (name === '打开预约窗口') shop = null;
-    else if (name === '页面点击') { var p = href.match(/(shinyokohama|centerminami|kawasaki9f|kawasaki|kamata)\.html/); shop = p ? SHOPS[p[1]] : null; }
+    else if (name === '页面点击') { var p = href.match(/(shinyokohama|centerminami|kawasaki9f|kawasaki)\.html/); shop = p ? SHOPS[p[1]] : null; }
     else shop = shopOf(el, href);
     window.dataLayer.push({
       event: 'site_track',

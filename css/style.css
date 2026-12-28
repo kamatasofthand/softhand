@@ -358,7 +358,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .shop-card__btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: auto; padding-top: 8px; }
 .shop-card__btns .btn { min-height: 46px; padding: 0 10px; font-size: 14px; }
 .shop-card__more { grid-column: 1 / -1; justify-self: center; font-size: 14px; padding-top: 4px; }
-.shops__note { grid-column: span 1; border-radius: var(--radius); background: url("../image/salon_bg.webp") center/cover; position: relative; overflow: hidden; color: #fff; display: flex; flex-direction: column; justify-content: flex-end; padding: 28px; min-height: 280px; }
+.shops__note { grid-column: span 2; border-radius: var(--radius); background: url("../image/salon_bg.webp") center/cover; position: relative; overflow: hidden; color: #fff; display: flex; flex-direction: column; justify-content: flex-end; padding: 28px; min-height: 280px; }
 .shops__note::before { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(61,42,28,.88), rgba(61,42,28,.2)); }
 .shops__note > * { position: relative; }
 .shops__note h3 { font-family: var(--f-mincho); font-size: 22px; margin-bottom: 8px; }
@@ -678,4 +678,19 @@ button { font: inherit; color: inherit; cursor: pointer; }
 @media (hover: none) {
   .shop-card:hover, .menu-card:hover { transform: none; box-shadow: var(--shadow-sm); }
   .shop-card:hover .shop-card__img img { transform: none; }
+}
+
+.shops:not(:has(.shops__note)) { grid-template-columns: repeat(2, 1fr); }
+.shops:not(:has(.shops__note)) .shop-card__img { aspect-ratio: 16 / 9; }
+
+/* ---------- top notice ---------- */
+.notice { width: min(1160px, 100% - 48px); margin: 32px auto; display: flex; align-items: center; gap: 24px; padding: 22px 28px; background: var(--white); border: 1.5px solid var(--copper-lt); border-radius: var(--radius); box-shadow: var(--shadow-sm); }
+.notice__tag { flex: none; background: var(--copper-dk); color: #fff; font-size: 13px; font-weight: 700; border-radius: 99px; padding: 4px 16px; }
+.notice__body { flex: 1; }
+.notice h2 { font-family: var(--f-mincho); font-size: clamp(19px, 2.2vw, 24px); letter-spacing: .06em; }
+.notice p { margin: 4px 0 0; font-size: 14.5px; line-height: 1.8; color: var(--brown-2); }
+.notice .btn { flex: none; }
+@media (max-width: 860px) {
+  .notice { width: calc(100% - 40px); margin: 24px auto; flex-direction: column; align-items: flex-start; gap: 12px; padding: 20px; }
+  .notice .btn { width: 100%; }
 }
